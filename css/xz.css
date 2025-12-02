@@ -38,6 +38,19 @@
   color: white;
 }
 
+#test4{
+  background: rgba(255, 255, 255, 0.08); /* лёгкая прозрачность */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  /* эффект стекла */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* тень для красоты */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
 #test3 {
   background: rgba(255, 255, 255, 0.08); /* лёгкая прозрачность */
   border-radius: 20px;
@@ -115,14 +128,13 @@
   justify-content: space-between;
   align-items: center;
 
-  /* СТЕКЛО */
   background: rgba(255, 255, 255, 0.07);
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
 
-/* МЕНЮ */
+
 .menu {
   display: flex;
   gap: 25px;
@@ -173,3 +185,4 @@ html, body {
   background-position: center;
   background-repeat: no-repeat;
 }
+
