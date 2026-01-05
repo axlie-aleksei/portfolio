@@ -1,43 +1,41 @@
-// Получаем элементы формы и поля
-const form = document.getElementById('registrationForm');
-const emailInput = document.getElementById('email');
-const passwordInput = document.getElementById('password');
-const emailError = document.getElementById('emailError');
-const passwordError = document.getElementById('passwordError');
+let http = require('http');
+// http.createServer(function (req, res) {
+//   res.writeHead(200, {'Content-Type': 'text/html'});
+//   res.end('Hello World!');
+// })
 
-// Обработчик отправки формы
-form.addEventListener('submit', function(event) {
-  event.preventDefault(); // предотвращаем отправку формы по умолчанию
-  let isValid = true;
+const express = require('express');
+const app = express();
+const server = http.createServer(app);
+app.get('/index.html', (req, res) => {
+  res.sendFile('C:\\Users\\opilane\\WebstormProjects\\portfolio\\index.html');
+})
+app.use(express.static('C:\\Users\\opilane\\WebstormProjects\\portfolio'));
 
-  // Очистка предыдущих ошибок
-  emailError.textContent = '';
-  passwordError.textContent = '';
 
-  // Валидация email
-  const emailValue = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailValue) {
-    emailError.textContent = 'Email обязателен';
-    isValid = false;
-  } else if (!emailPattern.test(emailValue)) {
-    emailError.textContent = 'Введите корректный email';
-    isValid = false;
-  }
+let mysql = require('mysql');
 
-  // Валидация пароля
-  const passwordValue = passwordInput.value.trim();
-  if (!passwordValue) {
-    passwordError.textContent = 'Пароль обязателен';
-    isValid = false;
-  } else if (passwordValue.length < 6) {
-    passwordError.textContent = 'Пароль должен быть не менее 6 символов';
-    isValid = false;
-  }
-
-  // Если всё валидно, можно отправлять форму
-  if (isValid) {
-    alert('Форма успешно отправлена!');
-    form.reset(); // очищаем форму после успешной отправки
-  }
+let con = mysql.createConnection({
+  host: "localhost",
+  port: 3306,
+  user: "root",
+  database: "test",
 });
+
+ con.connect(function(err) {
+   if (err) {
+     console.error(err);
+   }
+   console.log("Connected!");
+ });
+
+const hostname = '127.0.0.1';
+const port = 3000
+
+server.listen(port, hostname,() =>{
+  console.log("Listening on " + hostname + ":" + port);
+});
+
+app.post('register', async (req, res) => {
+
+})
