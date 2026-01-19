@@ -20,19 +20,23 @@ form.addEventListener("submit", async function (e) {
       const result = await response.json();
       console.log(result);
 
-      if (result.message === "login edukas") {
-        alert("Вход успешен! Сейчас вас перенаправят на главную");
-        window.location.href = "/index.html";
-      } else {
-        alert(result.message);
+      if(result.redirected){
+        window.location.href = result.url;
       }
-      if (result.message === "vale parool") {
-        alert("vale parool");
-        console.error(error)
-      }
+
+      // if (result.message === "login edukas") {
+      //   alert("Вход успешен! Сейчас вас перенаправят на главную");
+      //   window.location.href = "/index.html";
+      // } else {
+      //   alert(result.message);
+      // }
+      // if (result.message === "vale parool") {
+      //   alert("vale parool");
+      //   console.error(error)
+      // }
     } catch (error) {
-      console.error(error);
-      alert("Ошибка сервера");
+      // console.error(error);
+      // alert("Ошибка сервера");
     }
   }
   // }else {
